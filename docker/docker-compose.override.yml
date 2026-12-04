@@ -1,0 +1,12 @@
+# Local dev: persist bench + mount host ERPNext/HRMS repos into the container.
+# Auto-merged by `docker compose` with docker-compose.yml.
+#
+# IMPORTANT: frappe-bench must NOT live under apps/hrms (this repo), or Docker
+# bind-mounts recurse (hrms → docker/frappe-bench → apps/hrms → …) and fail with
+# EMFILE / "Too many open files".
+services:
+  frappe:
+    volumes:
+      - ../../frappe-bench:/home/frappe/frappe-bench
+      - ../../erpnext:/home/frappe/frappe-bench/apps/erpnext
+      - ..:/home/frappe/frappe-bench/apps/hrms
